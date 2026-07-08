@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: >-
+  aws-sam-lambda
+Transform:
+- AWS::Serverless-2016-10-31
+
+Resources:
+  helloFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handlers/hello.helloHandler
+      Runtime: nodejs22.x
+      Architectures:
+      - x86_64
+      MemorySize: 128
+      Timeout: 100
+      Description: A simple example includes a HTTP get method that returns a hello message.
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /
+            Method: GET
+
+Outputs:
+  WebEndpoint:
+    Description: API Gateway endpoint URL for Prod stage
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod/"
+
+Globals:
+  Function:
+    LoggingConfig:
+      LogFormat: JSON
